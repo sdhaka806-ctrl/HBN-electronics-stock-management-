@@ -1,0 +1,288 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>HBN Electricals - Stock Management</title>
+
+    <link rel="stylesheet" href="style.css">
+</head>
+
+<body>
+
+<header class="header">
+    <h1>HBN Electricals</h1>
+    <p>Stock Management System</p>
+</header>
+
+
+<main class="container">
+
+    <!-- ================= DASHBOARD ================= -->
+
+    <section class="dashboard">
+
+        <div class="stat-card" onclick="showItems('all')">
+            <h3>Total Items</h3>
+            <strong id="totalItems">0</strong>
+            <span>Click to view all items</span>
+        </div>
+
+        <div class="stat-card" onclick="showItems('stock')">
+            <h3>Total Stock</h3>
+            <strong id="totalStock">0</strong>
+            <span>Click to view stock details</span>
+        </div>
+
+        <div class="stat-card" onclick="showItems('used')">
+            <h3>Total Used</h3>
+            <strong id="totalUsed">0</strong>
+            <span>Click to view used stock</span>
+        </div>
+
+        <div class="stat-card" onclick="showItems('remaining')">
+            <h3>Remaining Stock</h3>
+            <strong id="remainingStock">0</strong>
+            <span>Click to view remaining</span>
+        </div>
+
+        <div class="stat-card low-card" onclick="showItems('low')">
+            <h3>Low Stock</h3>
+            <strong id="lowStock">0</strong>
+            <span>Click to view low stock</span>
+        </div>
+
+    </section>
+
+
+    <!-- ================= ADD STOCK ================= -->
+
+    <section class="form-box">
+
+        <h2>➕ Add New Stock</h2>
+
+        <form id="addStockForm">
+
+            <div class="form-group">
+
+                <label for="itemName">
+                    Item Name
+                </label>
+
+                <input
+                    type="text"
+                    id="itemName"
+                    placeholder="Example: 1.5mm Wire"
+                    required
+                >
+
+            </div>
+
+
+            <div class="form-group">
+
+                <label for="totalQuantity">
+                    Total Quantity
+                </label>
+
+                <input
+                    type="number"
+                    id="totalQuantity"
+                    placeholder="Example: 100"
+                    min="1"
+                    required
+                >
+
+            </div>
+
+
+            <div class="form-group">
+
+                <label for="unit">
+                    Unit
+                </label>
+
+                <select id="unit" required>
+
+                    <option value="">
+                        Select Unit
+                    </option>
+
+                    <option value="Pieces">
+                        Pieces
+                    </option>
+
+                    <option value="Meter">
+                        Meter
+                    </option>
+
+                    <option value="Kg">
+                        Kg
+                    </option>
+
+                    <option value="Box">
+                        Box
+                    </option>
+
+                    <option value="Roll">
+                        Roll
+                    </option>
+
+                    <option value="Set">
+                        Set
+                    </option>
+
+                </select>
+
+            </div>
+
+            <div class="form-group">
+                <label for="addDate">Add Date</label>
+                <input type="date" id="addDate" required>
+            </div>
+
+            <div class="form-group">
+
+                <label for="lowLimit">
+                    Low Stock Limit
+                </label>
+
+                <input
+                    type="number"
+                    id="lowLimit"
+                    placeholder="Example: 10"
+                    min="0"
+                    value="10"
+                    required
+                >
+
+            </div>
+
+
+            <button
+                type="submit"
+                class="btn add-btn"
+            >
+                ➕ Add Stock
+            </button>
+
+        </form>
+
+    </section>
+
+
+    <!-- ================= USED STOCK ================= -->
+
+    <section class="form-box">
+
+        <h2>➖ Use / Remove Stock</h2>
+
+        <form id="usedStockForm">
+
+            <div class="form-group">
+
+                <label for="usedItem">
+                    Select Item
+                </label>
+
+                <select id="usedItem" required>
+
+                    <option value="">
+                        Select Item
+                    </option>
+
+                </select>
+
+            </div>
+
+
+            <div class="form-group">
+
+                <label for="usedQuantity">
+                    Used Quantity
+                </label>
+
+                <input
+                    type="number"
+                    id="usedQuantity"
+                    placeholder="Example: 5"
+                    min="1"
+                    required
+                >
+
+            </div>
+
+            <div class="form-group">
+                <label for="usedDate">Used Date</label>
+                <input type="date" id="usedDate" required>
+            </div>
+
+            <button
+                type="submit"
+                class="btn used-btn"
+            >
+                ➖ Use Stock
+            </button>
+
+        </form>
+
+    </section>
+
+
+    <!-- ================= STOCK LIST ================= -->
+
+    <section class="list-box">
+
+        <div class="list-header">
+
+            <div>
+
+                <h2>📦 Stock List</h2>
+
+                <p id="listTitle">
+                    All Items
+                </p>
+
+            </div>
+
+
+            <input
+                type="search"
+                id="searchInput"
+                class="search"
+                placeholder="🔍 Search Item..."
+            >
+
+        </div>
+
+
+        <div id="stockList">
+
+            <div class="empty">
+                No stock added yet.
+            </div>
+
+        </div>
+
+
+        <!-- RESET BUTTON -->
+
+        <button
+            type="button"
+            class="reset-btn"
+            onclick="resetAllData()"
+        >
+            🗑️ Reset All Data
+        </button>
+
+    </section>
+
+</main>
+
+
+<script src="script.js"></script>
+
+
+</body>
+</html>
